@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Page</title>
+</head>
+<body>
+    <h1>Make an Order</h1>
+    <button onclick="makeOrder('Burger')">Order Burger</button>
+    <button onclick="makeOrder('Pizza')">Order Pizza</button>
+    <button onclick="makeOrder('Soda')">Order Soda</button>
+
+    <script>
+        function makeOrder(item) {
+            fetch('/order', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ item: item })
+            })
+            .then(response => response.text())
+            .then(data => alert(data))
+            .catch(err => alert('Error: ' + err));
+        }
+    </script>
+</body>
+</html>
